@@ -95,6 +95,14 @@ section{padding:76px 0}
 footer{border-top:2px solid var(--ink);padding:26px 0 40px;font-size:15px}
 footer .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer .hand{color:var(--band)}
+.talk{line-height:1.9!important;text-align:center}
+.roll{display:inline-block;vertical-align:bottom;height:1.9em;overflow:hidden;position:relative}
+.roll span{display:inline-block;transition:transform .45s cubic-bezier(.5,0,.2,1),opacity .45s}
+.roll.out span{transform:translateY(-100%);opacity:0}
+.roll.in span{transform:translateY(100%);opacity:0;transition:none}
+.roll.name span{font:800 1.25em/1.5 var(--hand);text-transform:none;letter-spacing:0;color:var(--sun);border-bottom:2px solid var(--band-ink);padding:0 .3em}
+.roll.topic span{color:var(--sun)}
+.people a.on{background:var(--sun)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -156,7 +164,7 @@ footer .hand{color:var(--band)}
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="tag">
-      <div class="bandrow" style="text-align:center">Hello, my name is ___ and I'd like to talk about</div>
+      <div class="bandrow talk" aria-live="off">Hello, my name is <span class="roll name"><span>Ben</span></span> and I'd like to talk about <span class="roll topic"><span>operations and suppliers</span></span></div>
       <div class="body">
         <h2>Let's get to work.</h2>
         <div class="addr"><a href="mailto:hello@baselineco.co">hello@baselineco.co</a></div>
@@ -174,5 +182,28 @@ footer .hand{color:var(--band)}
   <span>© 2026 Baseline Co.</span>
   <span class="hand">Nice people since 2023.</span>
 </div></footer>
+<script>
+(function(){
+  var team=[["Ben","operations and suppliers","ben"],["Sid","partnerships and strategy","sid"],["Ross","product development","ross"]];
+  var name=document.querySelector('.roll.name'),topic=document.querySelector('.roll.topic');
+  var chips=document.querySelectorAll('.people a');
+  if(!name||!topic)return;
+  var i=0,still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(){chips.forEach(function(a){a.classList.toggle('on',a.href.indexOf('mailto:'+team[i][2]+'@')===0)})}
+  function set(){name.firstChild.textContent=team[i][0];topic.firstChild.textContent=team[i][1];mark()}
+  mark();
+  setInterval(function(){
+    i=(i+1)%team.length;
+    if(still){set();return}
+    [name,topic].forEach(function(r){r.classList.add('out')});
+    setTimeout(function(){
+      set();
+      [name,topic].forEach(function(r){r.classList.remove('out');r.classList.add('in')});
+      void name.offsetWidth;
+      [name,topic].forEach(function(r){r.classList.remove('in')});
+    },450);
+  },3200);
+})();
+</script>
 </body>
 </html>
