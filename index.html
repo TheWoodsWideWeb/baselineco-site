@@ -24,7 +24,8 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.55 var(-
 a{color:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 @media(min-width:760px){.wrap{padding-left:32px;padding-right:32px}}
-h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1;margin:0}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
 .hand{font-family:var(--hand);font-weight:700}
 .kicker{font:700 13px/1 var(--head);letter-spacing:.14em;text-transform:uppercase}
 .tag{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
@@ -66,7 +67,7 @@ nav .btn{padding:11px 18px;font-size:14px}
 
 /* sections */
 section{padding:76px 0}
-.head{max-width:760px;margin-bottom:34px}
+.head{max-width:1000px;margin-bottom:34px}
 .head h2{font-size:clamp(38px,5.4vw,68px);margin-top:14px}
 .head p{color:var(--ink-2);margin:18px 0 0;max-width:56ch}
 .scrawl{font:700 22px/1.1 var(--hand);color:var(--band)}
@@ -78,6 +79,18 @@ section{padding:76px 0}
 .field{background:var(--band);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);color:#fff}
 .field .head p{color:rgba(255,255,255,.88)}
 .field .scrawl{color:var(--sun)}
+.team{display:grid;gap:22px}
+@media(min-width:860px){.team{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:600px) and (max-width:859px){.team .person .body{display:grid;grid-template-columns:132px 1fr;column-gap:26px;text-align:left;align-items:start;padding:24px 28px}.team .person .pic{grid-row:1/span 4;margin:0}.team .person .who{margin:0}.team .person .role{margin:8px 0 10px}.team .person .aside{margin-top:10px}}
+.person .body{padding:22px 22px 26px;text-align:center}
+.person:nth-child(1){transform:rotate(-1.2deg)}.person:nth-child(2){transform:rotate(.8deg)}.person:nth-child(3){transform:rotate(-.6deg)}
+.pic{width:132px;height:132px;margin:2px auto 10px;border-radius:50%;border:2px solid var(--ink);overflow:hidden;background:var(--blush);box-shadow:3px 3px 0 var(--ink)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic.none{display:grid;place-items:center;font:700 14px/1.25 var(--hand);color:var(--ink-3);background:repeating-linear-gradient(45deg,var(--ground),var(--ground) 8px,var(--blush) 8px,var(--blush) 16px)}
+.who{font:800 44px/1 var(--hand);margin:6px 0 0;color:var(--ink)!important}
+.role{font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--band);margin:10px 0 14px}
+.person p{color:var(--ink-2);font-size:16px;margin:0}
+.person .aside{font:700 16px/1.35 var(--hand);color:var(--ink);margin-top:14px}
 .steps{display:grid;gap:12px}
 .step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
 .step .n{width:40px;height:40px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font:500 14px/1 var(--mono)}
@@ -144,18 +157,45 @@ footer .hand{color:var(--band)}
   </div>
 </section>
 
-<section class="field" id="how">
+<section class="field" id="team">
   <div class="wrap">
     <div class="head">
-      <span class="kicker">How we work</span>
-      <h2>Friendly, and thorough.</h2>
-      <p>Easy to work with doesn't mean easy on the details.</p>
-      <p class="scrawl">(we read the fine print, twice)</p>
+      <span class="kicker">Who's behind the tag</span>
+      <h2>Genuinely nice people.</h2>
+      <p>Three people who have done this before, and who still answer the phone. Kind first, thorough always.</p>
+      <p class="scrawl">(ask anyone)</p>
     </div>
-    <div class="steps">
-      <div class="step"><span class="n">1</span><div><h3>Responsive.</h3><p>Quick replies and clear next steps.</p></div></div>
-      <div class="step"><span class="n">2</span><div><h3>Rigorous.</h3><p>Every ingredient earns its place, and every claim gets checked.</p></div></div>
-      <div class="step"><span class="n">3</span><div><h3>Reliable.</h3><p>We finish what we start, on the timeline we gave you.</p></div></div>
+    <div class="team">
+      <article class="tag person">
+        <div class="bandrow">Hello, my name is</div>
+        <div class="body">
+          <div class="pic"><img src="img/ben-face.jpg" alt="Ben Cassiday"></div>
+          <h3 class="who">Ben</h3>
+          <p class="role">Operations</p>
+          <p>Co-founded True Terpenes in Portland, and helped take a company from startup to $15M a year in 24 months. Runs the suppliers, the manufacturers and the calendar.</p>
+          <p class="aside">Owns a label maker. Uses it.</p>
+        </div>
+      </article>
+      <article class="tag person">
+        <div class="bandrow">Hello, my name is</div>
+        <div class="body">
+          <div class="pic"><img src="img/sid-face.jpg" alt="Sid Gupta"></div>
+          <h3 class="who">Sid</h3>
+          <p class="role">Partnerships and strategy</p>
+          <p>Owns a restaurant in New York and has owned nightclubs. Also an executive producer at a production studio. Knows how to make a room, and a brand, feel right.</p>
+          <p class="aside">Will introduce you to someone useful within five minutes.</p>
+        </div>
+      </article>
+      <article class="tag person">
+        <div class="bandrow">Hello, my name is</div>
+        <div class="body">
+          <div class="pic"><img src="img/ross-face.jpg" alt="Ross Hunsinger"></div>
+          <h3 class="who">Ross</h3>
+          <p class="role">Product development</p>
+          <p>Brewer by training (Siebel Institute). Leads flavor and product innovation for brands across craft beverages, natural products and food.</p>
+          <p class="aside">Has tasted more hop extract than is strictly advisable.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
